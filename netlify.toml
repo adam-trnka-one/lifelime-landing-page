@@ -1,0 +1,16 @@
+# Netlify build settings (added when moving off Lovable hosting).
+# Supabase URL and key come from Netlify environment variables
+# (VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY, VITE_SUPABASE_PROJECT_ID),
+# which override the values in .env.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Single-page app: send every path to index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
